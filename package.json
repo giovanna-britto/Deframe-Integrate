@@ -1,0 +1,32 @@
+{
+  "name": "deframe-privy-app",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --experimental-https",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@deframe-sdk/components": "^0.1.47",
+    "@privy-io/react-auth": "^3.22.1",
+    "@reduxjs/toolkit": "^2.11.2",
+    "deframe-sdk": "^0.2.19",
+    "next": "^15.5.15",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-redux": "^9.2.0",
+    "redux": "^5.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.4",
+    "@types/node": "^22.19.17",
+    "@types/react": "^18.3.28",
+    "@types/react-dom": "^18.3.7",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^15.5.15",
+    "tailwindcss": "^4.2.4",
+    "typescript": "^5.9.3"
+  }
+}

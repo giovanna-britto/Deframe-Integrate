@@ -1,0 +1,232 @@
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap');
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+/* Host app palette — Light theme */
+:root {
+  --app-bg-primary: #ffffff;
+  --app-bg-secondary: #f8f9fa;
+  --app-bg-tertiary: #eaecf0;
+  --app-text-primary: #252050;
+  --app-text-secondary: #5c5f66;
+  --app-text-tertiary: #898d95;
+  --app-brand-primary: #405eff;
+  --app-brand-secondary: #a9abf7;
+  --app-border-primary: rgba(64, 94, 255, 0.25);
+  --app-border-secondary: #e3e4e8;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--app-bg-primary);
+  color: var(--app-text-primary);
+  font-family: 'Satoshi', Inter, sans-serif;
+}
+
+/* Nav link hover helper */
+.app-nav-link {
+  color: var(--app-text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+.app-nav-link:hover {
+  color: var(--app-text-primary);
+}
+
+/* Hash Design System — Light / Base theme
+   Scoped to .deframe-widget so host app styles stay isolated. */
+.deframe-widget {
+  /* Typography */
+  --deframe-widget-font-family: 'Satoshi', Inter, sans-serif;
+  --deframe-widget-font-size-xs: 11px;
+  --deframe-widget-font-size-sm: 13px;
+  --deframe-widget-font-size-md: 15px;
+  --deframe-widget-font-size-lg: 18px;
+  --deframe-widget-font-size-xl: 20px;
+  --deframe-widget-font-size-xxl: 24px;
+  --deframe-widget-font-leading-xs: 14px;
+  --deframe-widget-font-leading-sm: 16px;
+  --deframe-widget-font-leading-md: 20px;
+  --deframe-widget-font-leading-lg: 24px;
+  --deframe-widget-font-leading-xl: 28px;
+  --deframe-widget-font-leading-xxl: 32px;
+  --deframe-widget-font-weight-thin: 100;
+  --deframe-widget-font-weight-light: 300;
+  --deframe-widget-font-weight-regular: 400;
+  --deframe-widget-font-weight-medium: 500;
+  --deframe-widget-font-weight-semibold: 600;
+  --deframe-widget-font-weight-bold: 700;
+  --deframe-widget-font-weight-extrabold: 800;
+
+  /* Sizes — gap */
+  --deframe-widget-size-gap-none: 0;
+  --deframe-widget-size-gap-xs: 4px;
+  --deframe-widget-size-gap-sm: 8px;
+  --deframe-widget-size-gap-md: 16px;
+  --deframe-widget-size-gap-lg: 24px;
+  --deframe-widget-size-gap-xl: 32px;
+  --deframe-widget-size-gap-xxl: 48px;
+
+  /* Sizes — padding X */
+  --deframe-widget-size-padding-x-none: 0;
+  --deframe-widget-size-padding-x-xs: 4px;
+  --deframe-widget-size-padding-x-sm: 8px;
+  --deframe-widget-size-padding-x-md: 16px;
+  --deframe-widget-size-padding-x-lg: 24px;
+  --deframe-widget-size-padding-x-xl: 32px;
+  --deframe-widget-size-padding-x-xxl: 48px;
+
+  /* Sizes — padding Y */
+  --deframe-widget-size-padding-y-none: 0;
+  --deframe-widget-size-padding-y-xs: 4px;
+  --deframe-widget-size-padding-y-sm: 8px;
+  --deframe-widget-size-padding-y-md: 16px;
+  --deframe-widget-size-padding-y-lg: 24px;
+  --deframe-widget-size-padding-y-xl: 32px;
+  --deframe-widget-size-padding-y-xxl: 48px;
+
+  /* Sizes — border width */
+  --deframe-widget-size-border-xs: 1px;
+  --deframe-widget-size-border-sm: 2px;
+  --deframe-widget-size-border-md: 4px;
+  --deframe-widget-size-border-lg: 8px;
+
+  /* Sizes — border radius */
+  --deframe-widget-size-radius-xs: 4px;
+  --deframe-widget-size-radius-sm: 8px;
+  --deframe-widget-size-radius-md: 12px;
+  --deframe-widget-size-radius-lg: 20px;
+  --deframe-widget-size-radius-xl: 24px;
+  --deframe-widget-size-radius-xxl: 32px;
+  --deframe-widget-size-radius-full: 9999px;
+
+  /* Text Colors — Light */
+  --deframe-widget-color-text: #252050;
+  --deframe-widget-color-text-dark: #252050;
+  --deframe-widget-color-text-disabled: #898d95;
+  --deframe-widget-color-text-primary: #252050;
+  --deframe-widget-color-text-primary-dark: #252050;
+  --deframe-widget-color-text-primary-disabled: #898d95;
+  --deframe-widget-color-text-secondary: #5c5f66;
+  --deframe-widget-color-text-secondary-dark: #5c5f66;
+  --deframe-widget-color-text-secondary-disabled: #898d95;
+  --deframe-widget-color-text-tertiary: #898d95;
+  --deframe-widget-color-text-tertiary-dark: #898d95;
+  --deframe-widget-color-text-tertiary-disabled: #5c5f66;
+  --deframe-widget-color-text-inverse: #ffffff;
+  --deframe-widget-color-text-inverse-dark: #ffffff;
+  --deframe-widget-color-text-inverse-disabled: #eef2ff;
+  --deframe-widget-color-text-highlight: #405eff;
+  --deframe-widget-color-text-highlight-dark: #405eff;
+  --deframe-widget-color-text-highlight-disabled: #a9abf7;
+
+  /* Placeholder Colors — Light */
+  --deframe-widget-color-placeholder-primary: #898d95;
+  --deframe-widget-color-placeholder-primary-dark: #898d95;
+  --deframe-widget-color-placeholder-primary-disabled: #c6c8cc;
+  --deframe-widget-color-placeholder-secondary: #c6c8cc;
+  --deframe-widget-color-placeholder-secondary-dark: #c6c8cc;
+  --deframe-widget-color-placeholder-secondary-disabled: #d7deea;
+  --deframe-widget-color-placeholder-tertiary: #5c5f66;
+  --deframe-widget-color-placeholder-tertiary-dark: #5c5f66;
+  --deframe-widget-color-placeholder-tertiary-disabled: #898d95;
+
+  /* Brand Colors — Light (blue) */
+  --deframe-widget-color-brand-primary: #405eff;
+  --deframe-widget-color-brand-primary-dark: #405eff;
+  --deframe-widget-color-brand-primary-disabled: #c6c8cc;
+  --deframe-widget-color-brand-secondary: #a9abf7;
+  --deframe-widget-color-brand-secondary-dark: #a9abf7;
+  --deframe-widget-color-brand-secondary-disabled: #d7deea;
+  --deframe-widget-color-brand-tertiary: #405eff;
+  --deframe-widget-color-brand-tertiary-dark: #405eff;
+  --deframe-widget-color-brand-tertiary-disabled: #d7deea;
+  --deframe-widget-color-brand-tint: #eef0ff;
+  --deframe-widget-color-brand-tint-dark: #eef0ff;
+  --deframe-widget-color-brand-tint-disabled: #f5f6ff;
+
+  /* Background Colors — Light */
+  --deframe-widget-color-bg-default: #ffffff;
+  --deframe-widget-color-bg-default-dark: #ffffff;
+  --deframe-widget-color-bg-default-disabled: #eaecf0;
+  --deframe-widget-color-bg-primary: #ffffff;
+  --deframe-widget-color-bg-primary-dark: #ffffff;
+  --deframe-widget-color-bg-primary-disabled: #eaecf0;
+  --deframe-widget-color-bg-secondary: #f8f9fa;
+  --deframe-widget-color-bg-secondary-dark: #f8f9fa;
+  --deframe-widget-color-bg-secondary-disabled: #eaecf0;
+  --deframe-widget-color-bg-tertiary: #eaecf0;
+  --deframe-widget-color-bg-tertiary-dark: #eaecf0;
+  --deframe-widget-color-bg-tertiary-disabled: rgba(64, 94, 255, 0.08);
+  --deframe-widget-color-bg-muted: #e3e4e8;
+  --deframe-widget-color-bg-muted-dark: #e3e4e8;
+  --deframe-widget-color-bg-muted-disabled: #eaecf0;
+  --deframe-widget-color-bg-subtle: #f0f1f5;
+  --deframe-widget-color-bg-subtle-dark: #f0f1f5;
+  --deframe-widget-color-bg-subtle-disabled: #f0f1f5;
+  --deframe-widget-color-bg-raised: #f8f9fa;
+  --deframe-widget-color-bg-raised-dark: #f8f9fa;
+  --deframe-widget-color-bg-raised-disabled: #f8f9fa;
+  --deframe-widget-color-bg-inverse: #252050;
+  --deframe-widget-color-bg-inverse-dark: #252050;
+  --deframe-widget-color-bg-inverse-disabled: #252050;
+
+  /* Border Colors — Light */
+  --deframe-widget-color-border-default: #e3e4e8;
+  --deframe-widget-color-border-default-dark: #e3e4e8;
+  --deframe-widget-color-border-default-disabled: #eaecf0;
+  --deframe-widget-color-border-primary: rgba(64, 94, 255, 0.25);
+  --deframe-widget-color-border-primary-dark: rgba(64, 94, 255, 0.25);
+  --deframe-widget-color-border-primary-disabled: rgba(64, 94, 255, 0.12);
+  --deframe-widget-color-border-secondary: #e3e4e8;
+  --deframe-widget-color-border-secondary-dark: #e3e4e8;
+  --deframe-widget-color-border-secondary-disabled: #eaecf0;
+  --deframe-widget-color-border-tertiary: rgba(64, 94, 255, 0.08);
+  --deframe-widget-color-border-tertiary-dark: rgba(64, 94, 255, 0.08);
+  --deframe-widget-color-border-tertiary-disabled: rgba(64, 94, 255, 0.04);
+  --deframe-widget-color-border-subtle: #f0f1f5;
+  --deframe-widget-color-border-subtle-dark: #f0f1f5;
+  --deframe-widget-color-border-subtle-disabled: #f0f1f5;
+
+  /* State Colors */
+  --deframe-widget-color-state-success: #2ba176;
+  --deframe-widget-color-state-warning: #f6a700;
+  --deframe-widget-color-state-error: #ff4d4f;
+  --deframe-widget-color-state-info: #58b4ff;
+
+  overscroll-behavior: none;
+}
+
+[data-testid='swap-page'] [data-test-id='background-container'] {
+  padding: 0;
+  background: none;
+  align-items: center;
+}
+
+/* Force earn product cards to single column on small screens.
+   Targets only the product card grid (distinguished by min-h-[136px] on children),
+   leaving the stats grid (Total Investido / Juros Acumulados) untouched. */
+/* Earn product banners: stack vertically at full width.
+   Stats cards (earn-hub-view-simple-stats) are intentionally left at 2 columns. */
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] {
+  grid-template-columns: 1fr !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] > * {
+  height: auto !important;
+  min-height: 160px !important;
+}
+
+/* Earn deposit/withdraw form panels: SDK hardcodes w-[420px] which overflows on
+   small phones and looks narrow on desktop. Make it responsive instead. */
+.deframe-widget [data-test-id="earn-deposit-form-view-simple"],
+.deframe-widget [data-test-id="earn-withdraw-form-view-simple"] {
+  width: 100% !important;
+  max-width: 480px;
+}
