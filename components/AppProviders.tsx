@@ -30,7 +30,6 @@ import {
 import useProcessBytecode from '../hooks/useProcessBytecode';
 import useConnectedWalletAddress from '../hooks/useConnectedWalletAddress';
 import { getDeframeWebSocketUrl } from '../lib/deframeConfig';
-import { DeframeHistoryView } from './DeframeHistoryView';
 import { DeframeTxCompletionBridge } from './DeframeTxCompletionBridge';
 
 type DeframeComponents = NonNullable<DeframeConfig['components']>;
@@ -47,7 +46,7 @@ function DeframeInner({ children }: { children: ReactNode }) {
     SwapSuccessView: SwapSuccessViewSimple,
     SwapTransactionFailedView: SwapTransactionFailedViewSimple,
     SwapSignatureWarningView: SwapSignatureWarningViewSimple,
-    SwapHistoryView: DeframeHistoryView,
+    SwapHistoryView: SwapHistoryViewSimple,
     SwapProcessingView: SwapProcessingViewSimple,
     SwapCrossChainProcessingView: SwapProcessingViewSimple as unknown as ComponentType<SwapCrossChainProcessingViewProps>,
     EarnDesktopViewSimple,
@@ -75,6 +74,7 @@ function DeframeInner({ children }: { children: ReactNode }) {
     DEFRAME_WEBSOCKET_URL: getDeframeWebSocketUrl(),
     walletAddress,
     debug: true,
+    language: 'EN',
     theme: { mode: 'dark' as const },
     components,
   }), [components, walletAddress]);

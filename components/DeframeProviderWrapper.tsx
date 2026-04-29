@@ -28,7 +28,6 @@ import {
 } from '@deframe-sdk/components';
 import useProcessBytecode from '../hooks/useProcessBytecode';
 import { getDeframeWebSocketUrl } from '../lib/deframeConfig';
-import { DeframeHistoryView } from './DeframeHistoryView';
 import { DeframeTxCompletionBridge } from './DeframeTxCompletionBridge';
 
 type GlobalCurrency = 'USD' | 'BRL';
@@ -57,7 +56,7 @@ export function DeframeProviderWrapper({
     SwapSuccessView: SwapSuccessViewSimple,
     SwapTransactionFailedView: SwapTransactionFailedViewSimple,
     SwapSignatureWarningView: SwapSignatureWarningViewSimple,
-    SwapHistoryView: DeframeHistoryView,
+    SwapHistoryView: SwapHistoryViewSimple,
     SwapProcessingView: SwapProcessingViewSimple,
     SwapCrossChainProcessingView: SwapProcessingViewSimple as unknown as ComponentType<SwapCrossChainProcessingViewProps>,
     EarnDesktopViewSimple,
@@ -86,6 +85,7 @@ export function DeframeProviderWrapper({
     globalCurrency,
     globalCurrencyExchangeRate,
     debug,
+    language: 'EN',
     theme: {
       mode: 'dark' as const,
     },
