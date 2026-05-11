@@ -39,8 +39,10 @@ body {
   color: var(--app-text-primary);
 }
 
-/* Hash Design System — Light / Base theme
-   Scoped to .deframe-widget so host app styles stay isolated. */
+/* Hash Design System — Light / Base theme.
+   Keep variables global because SDK drawers can render through portals. */
+:root,
+body,
 .deframe-widget {
   /* Typography */
   --deframe-widget-font-family: 'Satoshi', Inter, sans-serif;
@@ -221,6 +223,64 @@ body {
 .deframe-widget [data-test-id="earn-hub-view-simple-categories"] > * {
   height: auto !important;
   min-height: 160px !important;
+}
+
+/* Earn light banners: mirrors the SDK PR 84 background-image variant while this
+   app is still on a package version that only exposes imageUrl. */
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card"] {
+  display: flex !important;
+  min-height: 160px !important;
+  background: var(--deframe-widget-color-bg-secondary) !important;
+  border-color: var(--deframe-widget-color-border-secondary) !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card"] > div {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: inherit;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card"] > div > div:first-child {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto !important;
+  max-width: min(100%, 520px);
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-image-wrapper"] {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-image"] {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-image-wrapper"] > div {
+  display: none !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-name"] {
+  color: var(--deframe-widget-color-text-secondary) !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-apy"] > span:first-child {
+  color: var(--deframe-widget-color-text-primary) !important;
+}
+
+.deframe-widget [data-test-id="earn-hub-view-simple-categories"] [data-test-id="image-banner-card-apy"] > span:last-child {
+  color: var(--deframe-widget-color-text-tertiary) !important;
 }
 
 /* Earn deposit/withdraw form panels: SDK hardcodes w-[420px] which overflows on

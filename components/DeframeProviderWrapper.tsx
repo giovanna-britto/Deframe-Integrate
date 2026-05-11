@@ -23,12 +23,12 @@ import {
   EarnWithdrawWarningSimpleView,
   EarnWithdrawFailedSimpleView,
   EarnFlowSkeletonSimple,
-  EarnDesktopViewSimple,
   ChooseNetworkAndAssetViewSimple,
 } from '@deframe-sdk/components';
 import useProcessBytecode from '../hooks/useProcessBytecode';
 import { getDeframeWebSocketUrl } from '../lib/deframeConfig';
 import { DeframeTxCompletionBridge } from './DeframeTxCompletionBridge';
+import { EarnDesktopViewSimpleLight } from './EarnDesktopViewSimpleLight';
 
 type GlobalCurrency = 'USD' | 'BRL';
 type DeframeComponents = NonNullable<DeframeConfig['components']>;
@@ -59,7 +59,7 @@ export function DeframeProviderWrapper({
     SwapHistoryView: SwapHistoryViewSimple,
     SwapProcessingView: SwapProcessingViewSimple,
     SwapCrossChainProcessingView: SwapProcessingViewSimple as unknown as ComponentType<SwapCrossChainProcessingViewProps>,
-    EarnDesktopViewSimple,
+    EarnDesktopViewSimple: EarnDesktopViewSimpleLight,
     ChooseNetworkAndAssetDepositEarnView: ChooseNetworkAndAssetViewSimple,
     ChooseNetworkAndAssetWithdrawEarnView: ChooseNetworkAndAssetViewSimple,
     EarnDepositFormView: EarnDepositFormViewSimple,
@@ -87,7 +87,7 @@ export function DeframeProviderWrapper({
     debug,
     language: 'EN',
     theme: {
-      mode: 'dark' as const,
+      mode: 'light' as const,
     },
     components,
   }), [

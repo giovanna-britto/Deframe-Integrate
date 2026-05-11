@@ -24,13 +24,13 @@ import {
   EarnWithdrawWarningSimpleView,
   EarnWithdrawFailedSimpleView,
   EarnFlowSkeletonSimple,
-  EarnDesktopViewSimple,
   ChooseNetworkAndAssetViewSimple,
 } from '@deframe-sdk/components';
 import useProcessBytecode from '../hooks/useProcessBytecode';
 import useConnectedWalletAddress from '../hooks/useConnectedWalletAddress';
 import { getDeframeWebSocketUrl } from '../lib/deframeConfig';
 import { DeframeTxCompletionBridge } from './DeframeTxCompletionBridge';
+import { EarnDesktopViewSimpleLight } from './EarnDesktopViewSimpleLight';
 
 type DeframeComponents = NonNullable<DeframeConfig['components']>;
 
@@ -49,7 +49,7 @@ function DeframeInner({ children }: { children: ReactNode }) {
     SwapHistoryView: SwapHistoryViewSimple,
     SwapProcessingView: SwapProcessingViewSimple,
     SwapCrossChainProcessingView: SwapProcessingViewSimple as unknown as ComponentType<SwapCrossChainProcessingViewProps>,
-    EarnDesktopViewSimple,
+    EarnDesktopViewSimple: EarnDesktopViewSimpleLight,
     ChooseNetworkAndAssetDepositEarnView: ChooseNetworkAndAssetViewSimple,
     ChooseNetworkAndAssetWithdrawEarnView: ChooseNetworkAndAssetViewSimple,
     EarnDepositFormView: EarnDepositFormViewSimple,
@@ -75,7 +75,7 @@ function DeframeInner({ children }: { children: ReactNode }) {
     walletAddress,
     debug: true,
     language: 'EN',
-    theme: { mode: 'dark' as const },
+    theme: { mode: 'light' as const },
     components,
   }), [components, walletAddress]);
 
